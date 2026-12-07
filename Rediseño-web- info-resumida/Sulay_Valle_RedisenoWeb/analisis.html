@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documento de análisis | Rediseño Big Mama Swing</title>
+  <meta name="description" content="Análisis de la web original de Big Mama Swing, problemas detectados, soluciones aplicadas, justificación del código HTML/CSS y origen de las imágenes.">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera__interior">
+      <a class="marca" href="index.html">Big Mama <span>Swing</span></a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-principal__lista">
+          <li><a class="nav-principal__enlace" href="index.html">Inicio</a></li>
+          <li><a class="nav-principal__enlace" href="clases.html">Clases</a></li>
+          <li><a class="nav-principal__enlace" href="horarios.html">Horarios y precios</a></li>
+          <li><a class="nav-principal__enlace" href="contacto.html">Contacto</a></li>
+          <li><a class="nav-principal__enlace" href="analisis.html" aria-current="page">Análisis</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Identificación del negocio y alcance del análisis -->
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <p class="seccion__eyebrow">Actividad 3 · Tema 04</p>
+          <h1 class="seccion__titulo">Análisis del rediseño web: Big Mama Swing</h1>
+          <p class="seccion__texto">
+            Documento justificativo del rediseño multipágina realizado en HTML5 y CSS3 para el proyecto de portfolio y evaluación.
+          </p>
+        </div>
+
+        <article class="tarjeta">
+          <div>
+            <h2 class="tarjeta__titulo">Datos del negocio analizado</h2>
+            <p class="tarjeta__texto">
+              <strong>Nombre del negocio:</strong> Big Mama Swing (escuela de swing y blues vinculada al espacio Big Mama Ballroom).<br>
+              <strong>URL de la web original:</strong> <a href="https://bigmamaswing.com/" target="_blank" rel="noopener noreferrer">https://bigmamaswing.com/</a><br>
+              <strong>Ubicación de referencia:</strong> Barrio de Embajadores, Madrid.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Problemas detectados y cómo se han resuelto -->
+    <section class="seccion seccion--alt">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <p class="seccion__eyebrow">Auditoría inicial</p>
+          <h2 class="seccion__titulo">Problemas detectados y soluciones en el rediseño</h2>
+          <p class="seccion__texto">
+            A continuación se detallan seis problemas observados en la web original y cómo se han resuelto en esta propuesta.
+          </p>
+        </div>
+
+        <div class="grid-tarjetas">
+          <article class="tarjeta">
+            <div>
+              <h3 class="tarjeta__titulo">1. Tiempos de carga lentos</h3>
+              <p class="tarjeta__texto">
+                <strong>Problema:</strong> la página de inicio tarda en cargar debido a la acumulación de bloques, recursos multimedia y elementos repetidos, lo que perjudica la experiencia especialmente en conexiones lentas o móviles.
+              </p>
+              <p class="tarjeta__texto" style="margin-top: 0.6rem;">
+                <strong>Solución:</strong> se ha construido un HTML ligero y semántico, una única hoja de estilos externa (<code>css/estilos.css</code>) sin librerías pesadas innecesarias, distribución del contenido en varias páginas e imágenes optimizadas en <code>img/</code>.
+              </p>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div>
+              <h3 class="tarjeta__titulo">2. Sobrecarga de información en la portada</h3>
+              <p class="tarjeta__texto">
+                <strong>Problema:</strong> la home concentra demasiados apartados distintos (talleres puntuales, principiantes, historia, sala de conciertos, alquiler, equipo, particulares/bodas/empresas, reseñas, newsletter y acceso), diluyendo la prioridad visual.
+              </p>
+              <p class="tarjeta__texto" style="margin-top: 0.6rem;">
+                <strong>Solución:</strong> la portada (<code>index.html</code>) se centra en la propuesta de la escuela y en separar baile en pareja, baile solo y acceso a principiantes, enviando el detalle a <code>clases.html</code>, <code>horarios.html</code> y <code>contacto.html</code>.
+              </p>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div>
+              <h3 class="tarjeta__titulo">3. Navegación densa y menús repetitivos</h3>
+              <p class="tarjeta__texto">
+                <strong>Problema:</strong> la navegación acumula varios submenús, desplegables y enlaces repetidos que dificultan el acceso rápido a la información principal.
+              </p>
+              <p class="tarjeta__texto" style="margin-top: 0.6rem;">
+                <strong>Solución:</strong> se utiliza una barra de navegación horizontal clara y uniforme en todas las páginas (<code>Inicio</code>, <code>Clases</code>, <code>Horarios y precios</code>, <code>Contacto</code> y <code>Análisis</code>), indicando la página actual con <code>aria-current="page"</code>.
+              </p>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div>
+              <h3 class="tarjeta__titulo">4. Mezcla de flujos secundarios y avisos repetidos</h3>
+              <p class="tarjeta__texto">
+                <strong>Problema:</strong> aparecen bloques de acceso a cuenta y avisos repetidos intercalados en el recorrido, interrumpiendo la lectura de quien busca información básica de la escuela.
+              </p>
+              <p class="tarjeta__texto" style="margin-top: 0.6rem;">
+                <strong>Solución:</strong> se ordena el recorrido de forma natural (estilos → cómo empezar/horarios → contacto) y se estructuran los formularios y secciones con etiquetas y jerarquía limpias.
+              </p>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div>
+              <h3 class="tarjeta__titulo">5. Escaneo rápido para principiantes</h3>
+              <p class="tarjeta__texto">
+                <strong>Problema:</strong> una persona que entra por primera vez sin conocer el swing o el blues tarda más en saber qué estilos existen, si hace falta ir en pareja o cómo empezar.
+              </p>
+              <p class="tarjeta__texto" style="margin-top: 0.6rem;">
+                <strong>Solución:</strong> se separan visualmente pareja y solo, se explica el inicio desde cero en <code>horarios.html</code> y se resuelven dudas rápidas en <code>contacto.html</code>.
+              </p>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div>
+              <h3 class="tarjeta__titulo">6. Pie de página extenso y disperso</h3>
+              <p class="tarjeta__texto">
+                <strong>Problema:</strong> el pie de página reúne demasiados bloques y enlaces que dificultan encontrar de un vistazo los datos básicos del negocio.
+              </p>
+              <p class="tarjeta__texto" style="margin-top: 0.6rem;">
+                <strong>Solución:</strong> se maqueta un <code>&lt;footer&gt;</code> en columnas adaptables con la identidad del proyecto, los enlaces principales y los datos esenciales (Embajadores, Madrid y teléfono de contacto).
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Justificación técnica de HTML y CSS -->
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <p class="seccion__eyebrow">Comprensión del código</p>
+          <h2 class="seccion__titulo">Justificación de decisiones y clases en HTML y CSS</h2>
+          <p class="seccion__texto">
+            Explicación de las piezas clave del código para justificar el maquetado y su funcionamiento.
+          </p>
+        </div>
+
+        <div class="grid-tarjetas">
+          <article class="tarjeta">
+            <div>
+              <h3 class="tarjeta__titulo">HTML5 semántico y rutas relativas</h3>
+              <p class="tarjeta__texto">
+                Se emplean etiquetas como <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;figure&gt;</code> y <code>&lt;footer&gt;</code> para estructurar el contenido con sentido. Todas las rutas (como <code>css/estilos.css</code>, <code>img/...</code> y los enlaces entre páginas) son relativas para que el proyecto funcione igual al descomprimir el ZIP.
+              </p>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div>
+              <h3 class="tarjeta__titulo">Variables CSS (:root) y box-sizing</h3>
+              <p class="tarjeta__texto">
+                Definir colores, tipografías, radios y anchos en <code>:root</code> permite mantener la coherencia visual y modificar valores desde un único punto. Además, <code>box-sizing: border-box</code> incluye el <code>padding</code> y los bordes dentro del ancho total del elemento.
+              </p>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div>
+              <h3 class="tarjeta__titulo">Maquetación con Grid, Flexbox y responsive</h3>
+              <p class="tarjeta__texto">
+                <code>.contenedor</code> centra el bloque y limita el ancho máximo; <code>.hero__grid</code> y <code>.grid-tarjetas</code> organizan columnas adaptables con CSS Grid; y las reglas <code>@media</code> ajustan la distribución en pantallas pequeñas para que se lea bien en móvil.
+              </p>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div>
+              <h3 class="tarjeta__titulo">Estados interactivos y accesibilidad</h3>
+              <p class="tarjeta__texto">
+                Las clases <code>.boton</code>, <code>.boton--secundario</code>, <code>.tarjeta</code> y <code>.nav-principal__enlace</code> incluyen cambios en <code>:hover</code> y foco visible en <code>:focus-visible</code> para mejorar la usabilidad y la navegación con teclado.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Origen de las imágenes utilizadas -->
+    <section class="seccion seccion--alt">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <p class="seccion__eyebrow">Recursos gráficos</p>
+          <h2 class="seccion__titulo">Origen libre y optimización de imágenes</h2>
+          <p class="tarjeta__texto">
+            Las imágenes guardadas en <code>img/</code> proceden de búsquedas en Google bajo criterios de origen/uso libre y tienen un peso ligero para favorecer una carga rápida de las páginas.
+          </p>
+        </div>
+
+        <article class="tarjeta">
+          <div>
+            <h3 class="tarjeta__titulo">Registro de imágenes empleadas</h3>
+            <p class="tarjeta__texto">
+              <strong>1. Portada:</strong> <code>img/baile.jpeg</code> (~42 KB) — Imagen de baile para la portada de <code>index.html</code>
+            </p>
+            <p class="tarjeta__texto" style="margin-top: 0.5rem;">
+              <strong>2. Lindy Hop:</strong> <code>img/Lindy.jpeg</code> (~18 KB) — Imagen de Lindy Hop para la tarjeta correspondiente en <code>clases.html</code>
+            </p>
+            <p class="tarjeta__texto" style="margin-top: 0.5rem;">
+              <strong>3. Balboa:</strong> <code>img/balboa.jpeg</code> (~26 KB) — Imagen de Balboa para la tarjeta correspondiente en <code>clases.html</code>
+            </p>
+            <p class="tarjeta__texto" style="margin-top: 0.5rem;">
+              <strong>4. Blues:</strong> <code>img/blues.jpeg</code> (~15 KB) — Imagen de Blues para la tarjeta correspondiente en <code>clases.html</code>
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__grid">
+        <div>
+          <h2 class="pie__titulo">Big Mama Swing</h2>
+          <p class="tarjeta__texto">
+            Escuela de swing y blues en Madrid. Rediseño académico para la Actividad 3 · Tema 04. Sulay Valle
+          </p>
+        </div>
+
+        <div>
+          <h2 class="pie__titulo">Secciones</h2>
+          <ul class="pie__lista">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="clases.html">Clases y estilos</a></li>
+            <li><a href="horarios.html">Horarios y precios</a></li>
+            <li><a href="contacto.html">Contacto y ubicación</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="pie__titulo">Documentación</h2>
+          <ul class="pie__lista">
+            <li><a href="analisis.html">Documento de análisis</a></li>
+            <li>Zona: Embajadores, Madrid</li>
+            <li>Teléfono: +34 917 648 018</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pie__base">
+        <span>© Big Mama Swing · Proyecto de rediseño web Sulay Valle</span>
+        <span>HTML5 + CSS3 externo</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

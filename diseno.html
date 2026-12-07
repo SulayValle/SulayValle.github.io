@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documento de diseño — Sulay Valle</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar">
+      <a class="brand" href="index.html">SulayValle.github.io</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a class="active" href="diseno.html">Documento de diseño</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero">
+      <span class="badge">Documentación · UI / UX</span>
+      <h1>Documento de diseño del portfolio</h1>
+      <p class="subtitle">
+        Decisiones de arquitectura, paleta cromática, tipografía y diseño adaptable aplicadas en SulayValle.github.io.
+      </p>
+    </header>
+
+    <main>
+      <div class="doc-block">
+        <h3>1. Objetivo y público</h3>
+        <p>
+          Presentar de forma directa y accesible mi perfil técnico en desarrollo web (DAW) y fotografía, permitiendo revisar en un clic tres proyectos reales desarrollados durante el curso.
+        </p>
+      </div>
+
+      <div class="doc-block">
+        <h3>2. Paleta de colores</h3>
+        <p>Tema oscuro de alto contraste para destacar la legibilidad y las tarjetas de proyecto sin fatiga visual:</p>
+        <div class="swatch-grid">
+          <div class="swatch" style="background:#0f1115;">Fondo principal<br><strong>#0F1115</strong></div>
+          <div class="swatch" style="background:#181c23;">Tarjetas / Superficie<br><strong>#181C23</strong></div>
+          <div class="swatch" style="background:#38bdf8; color:#0f1115;">Color de acento<br><strong>#38BDF8</strong></div>
+          <div class="swatch" style="background:#181c23; color:#f3f4f6;">Texto principal<br><strong>#F3F4F6</strong></div>
+        </div>
+      </div>
+
+      <div class="doc-block">
+        <h3>3. Tipografía y jerarquía visual</h3>
+        <ul>
+          <li>Familia tipográfica del sistema (<code>system-ui, -apple-system, Segoe UI, Roboto</code>) para carga instantánea sin dependencias externas.</li>
+          <li>Encabezado principal fluido mediante <code>clamp(1.9rem, 4vw, 2.6rem)</code> que escala proporcionalmente entre móvil y escritorio.</li>
+        </ul>
+      </div>
+
+      <div class="doc-block">
+        <h3>4. Diseño responsive (Mobile-First)</h3>
+        <ul>
+          <li>Contenedor centrado con ancho máximo de <code>980px</code> y márgenes laterales adaptables.</li>
+          <li>Rejilla de proyectos con <code>grid-template-columns: repeat(auto-fit, minmax(270px, 1fr))</code> que apila las tarjetas en móvil (1 columna), las agrupa en tableta (2 columnas) y las muestra en fila en escritorio (3 columnas).</li>
+        </ul>
+      </div>
+    </main>
+
+    <footer>
+      <span>Sulay Valle · Documento de diseño</span>
+      <span><a href="index.html" style="color: var(--accent); text-decoration: none;">Volver al inicio</a></span>
+    </footer>
+  </div>
+</body>
+</html>

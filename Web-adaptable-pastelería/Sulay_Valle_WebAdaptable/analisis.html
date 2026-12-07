@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Etiqueta viewport obligatoria para adaptar el diseño al ancho real de cada dispositivo -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análisis Responsive | La Coyantina</title>
+  <meta name="description" content="Análisis del rediseño responsive mobile first de la Panadería y Pastelería La Coyantina de Leganés.">
+  <!-- Misma hoja de estilos externa mobile first -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>La Coyantina</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Inicio</a></li>
+          <li><a class="nav-link" href="productos.html">Dulces y Tartas</a></li>
+          <li><a class="nav-link is-active" href="analisis.html" aria-current="page">Análisis</a></li>
+          <li><a class="nav-link nav-cta" href="index.html#visitanos">Visítanos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <section class="page-hero" aria-labelledby="analisis-title">
+      <div class="container">
+        <p class="eyebrow">Documentación del proyecto · Tema 05</p>
+        <h1 id="analisis-title">Análisis de transformación responsive: La Coyantina</h1>
+        <p class="hero-lead">
+          Estudio de la interfaz original de escritorio, adaptación progresiva con enfoque
+          <strong>mobile first</strong> y decisiones técnicas aplicadas en HTML5 y CSS3.
+        </p>
+      </div>
+    </section>
+
+    <!-- 1. Interfaz de partida y diagnóstico -->
+    <section class="section" aria-labelledby="origen-title">
+      <div class="container">
+        <h2 id="origen-title">1. Interfaz de partida y problemas detectados</h2>
+
+        <article class="analysis-block">
+          <h3>Referencia original del negocio</h3>
+          <p>
+            El proyecto parte de la web real de la <strong>Panadería/Pastelería La Coyantina</strong>,
+            ubicada en C/ La Sagra nº 4 (Leganés, Madrid), disponible en:
+            <a href="https://la-coyantina.webnode.es/" target="_blank" rel="noopener noreferrer">
+              https://la-coyantina.webnode.es/
+            </a>
+            (guardada como referencia visual en <code>capturas/original.png</code>).
+          </p>
+          <p>
+            La página original utiliza una plantilla antigua de 2014 con jerarquía visual confusa,
+            bloques mezclados (encuestas, noticias antiguas y publicidad de la plataforma),
+            tipografía fija poco legible en pantallas pequeñas y una experiencia pensada para escritorio
+            clásico.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Tabla comparativa por resoluciones -->
+    <section class="section section-muted" aria-labelledby="tabla-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="tabla-title">2. Comportamiento de los bloques según el ancho de pantalla</h2>
+          <p>Evolución del diseño desde móvil (base) hasta tableta y escritorio mediante CSS Grid y Flexbox.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="analysis-table">
+            <thead>
+              <tr>
+                <th>Bloque / Sección</th>
+                <th>Móvil (360 px · Base)</th>
+                <th>Tableta (≥ 600 px / 768 px)</th>
+                <th>Ordenador (≥ 1024 px / 1280 px)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cabecera y navegación</strong></td>
+                <td>Marca arriba y enlaces envueltos en varias líneas con altura táctil mínima de <code>44px</code>.</td>
+                <td>Distribución horizontal en una sola fila con Flexbox (<code>justify-content: space-between</code>).</td>
+                <td>Barra superior fija (<code>sticky</code>) alineada al contenedor máximo de <code>75rem</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Portada (Hero)</strong></td>
+                <td>1 columna apilada: texto principal arriba y fotografía de <code>donuts</code> debajo.</td>
+                <td>1 columna amplia con imagen adaptada mediante <code>&lt;picture&gt;</code> (<code>milojas</code>).</td>
+                <td>2 columnas asimétricas (<code>1.15fr 0.85fr</code>) con fotografía de <code>pasteles</code> a la derecha.</td>
+              </tr>
+              <tr>
+                <td><strong>Escaparate de dulces (<code>index.html</code>)</strong></td>
+                <td>1 columna vertical para facilitar la lectura y el desplazamiento con el pulgar.</td>
+                <td>Cuadrícula de 2 columnas iguales (<code>repeat(2, 1fr)</code>).</td>
+                <td>Cuadrícula de 4 columnas en fila (<code>repeat(4, 1fr)</code>) mostrando toda la oferta de un vistazo.</td>
+              </tr>
+              <tr>
+                <td><strong>Catálogo (<code>productos.html</code>)</strong></td>
+                <td>1 columna con tarjeta fotográfica y descripción de cada categoría.</td>
+                <td>2 columnas iguales con separación fluida (<code>1.5rem</code>).</td>
+                <td>3 columnas en paralelo (<code>repeat(3, 1fr)</code>) para panes, panadería especial y postres.</td>
+              </tr>
+              <tr>
+                <td><strong>Horarios y ubicación</strong></td>
+                <td>2 bloques apilados en 1 columna con teléfono enlazado (<code>tel:</code>).</td>
+                <td>2 columnas paralelas (<code>repeat(2, 1fr)</code>) equilibrando horarios y contacto.</td>
+                <td>2 columnas amplias centradas con contraste alto y lectura inmediata.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Decisiones técnicas responsive -->
+    <section class="section" aria-labelledby="decisiones-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="decisiones-title">3. Decisiones técnicas aplicadas</h2>
+          <p>Justificación de las técnicas CSS3 y HTML5 empleadas para evitar desbordamientos y mejorar la usabilidad.</p>
+        </div>
+
+        <ol class="decision-list">
+          <li>
+            <strong>Metodología Mobile First y puntos de ruptura:</strong> se han definido primero los
+            estilos base para pantallas estrechas (360 px) sin anchos fijos en píxeles, ampliando
+            la maquetación progresivamente con dos media queries: <code>@media (min-width: 600px)</code>
+            para tableta y <code>@media (min-width: 1024px)</code> para ordenador.
+          </li>
+          <li>
+            <strong>Configuración de viewport y prevención de scroll horizontal:</strong> inclusión de
+            <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code>,
+            modelo de caja <code>box-sizing: border-box</code> global, contenedor fluido con
+            <code>width: min(100% - 2rem, 75rem)</code> y <code>overflow-x: clip</code>.
+          </li>
+          <li>
+            <strong>Tipografía fluida con <code>clamp()</code>:</strong> todos los tamaños de texto
+            y encabezados escalan de forma continua entre un mínimo legible en móvil y un máximo
+            equilibrado en escritorio sin saltos bruscos.
+          </li>
+          <li>
+            <strong>Imágenes flexibles y dirección de arte:</strong> uso de <code>max-width: 100%</code>,
+            <code>aspect-ratio: 4 / 3</code> con <code>object-fit: cover</code> en tarjetas y el
+            elemento <code>&lt;picture&gt;</code> en la portada para servir distintas fotografías según el
+            ancho de pantalla.
+          </li>
+          <li>
+            <strong>Accesibilidad táctil, paleta pastelera y modo oscuro:</strong> todos los enlaces
+            y botones cumplen una altura mínima de <code>44px</code> para uso táctil, se ha elegido
+            una paleta rosa claro inspirada en pastelería con alto contraste en textos, y soporte
+            automático para modo oscuro mediante <code>@media (prefers-color-scheme: dark)</code>.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Fuentes de recursos e imágenes -->
+    <section class="section section-muted" aria-labelledby="fuentes-title">
+      <div class="container">
+        <h2 id="fuentes-title">4. Fuentes y atribución de recursos</h2>
+        <article class="analysis-block">
+          <ul class="info-list">
+            <li>
+              <strong>Datos del comercio y textos base:</strong> web oficial de Panadería/Pastelería
+              La Coyantina (<a href="https://la-coyantina.webnode.es/" target="_blank" rel="noopener noreferrer">la-coyantina.webnode.es</a>).
+            </li>
+            <li>
+              <strong>Imágenes de producto (<code>img/</code>):</strong> fotografías de repostería y
+              panadería (<code>donuts</code>, <code>milojas</code>, <code>pasteles</code>, <code>tartas</code>,
+              <code>panes</code>, <code>especial</code> y <code>postres</code>) recopiladas con fines
+              educativos para ilustrar las categorías del obrador. <em>(Añade aquí los enlaces exactos
+              de origen de tus imágenes si los conservas para la entrega).</em>
+            </li>
+            <li>
+              <strong>Autoría y desarrollo:</strong> diseño y maquetación realizados por Sulay Valle,
+              con apoyo de IA generativa para estructurar el código semántico y las reglas responsive.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="brand-footer">La Coyantina</p>
+        <p class="footer-copy">C/ La Sagra, nº 4 · 28915 Leganés · Tel. 91 688 48 32</p>
+        <p class="footer-credit">Diseño y maquetación web adaptable por Sulay Valle · Proyecto Tema 05</p>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html">Dulces y Tartas</a></li>
+        <li><a href="analisis.html">Análisis</a></li>
+        <li><a href="#top">Arriba</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

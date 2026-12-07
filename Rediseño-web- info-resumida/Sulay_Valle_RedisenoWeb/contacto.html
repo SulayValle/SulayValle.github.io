@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto y ubicación | Big Mama Swing</title>
+  <meta name="description" content="Contacta con Big Mama Swing en Embajadores (Madrid), consulta preguntas frecuentes y envíanos tu mensaje.">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera__interior">
+      <a class="marca" href="index.html">Big Mama <span>Swing</span></a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-principal__lista">
+          <li><a class="nav-principal__enlace" href="index.html">Inicio</a></li>
+          <li><a class="nav-principal__enlace" href="clases.html">Clases</a></li>
+          <li><a class="nav-principal__enlace" href="horarios.html">Horarios y precios</a></li>
+          <li><a class="nav-principal__enlace" href="contacto.html" aria-current="page">Contacto</a></li>
+          <li><a class="nav-principal__enlace" href="analisis.html">Análisis</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <p class="seccion__eyebrow">Hablemos</p>
+          <h1 class="seccion__titulo">Contacto y ubicación en Madrid</h1>
+          <p class="seccion__texto">
+            Si tienes dudas sobre qué estilo elegir, quieres consultar horarios o preguntar por clases particulares y eventos, escríbenos o llámanos.
+          </p>
+        </div>
+
+        <div class="grid-tarjetas">
+          <article class="tarjeta">
+            <div>
+              <h2 class="tarjeta__titulo">Datos directos</h2>
+              <p class="tarjeta__texto">
+                <strong>Ubicación:</strong> Barrio de Embajadores, Madrid.<br>
+                <strong>Teléfono:</strong> +34 917 648 018<br>
+                <strong>Web original:</strong> bigmamaswing.com
+              </p>
+            </div>
+            <a class="tarjeta__enlace" href="clases.html">Revisar estilos disponibles →</a>
+          </article>
+
+          <article class="tarjeta">
+            <div>
+              <h2 class="tarjeta__titulo">Preguntas rápidas</h2>
+              <p class="tarjeta__texto">
+                <strong>¿Hace falta venir en pareja?</strong> No, puedes apuntarte de forma individual.<br>
+                <strong>¿Sirve si nunca he bailado?</strong> Sí, hay grupos pensados para empezar desde cero.
+              </p>
+            </div>
+            <a class="tarjeta__enlace" href="horarios.html">Ver cómo empezar →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario maquetado con estilos visibles y accesibles -->
+    <section class="seccion seccion--alt">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <p class="seccion__eyebrow">Formulario de consulta</p>
+          <h2 class="seccion__titulo">Envíanos un mensaje</h2>
+          <p class="seccion__texto">
+            Maquetación de formulario con etiquetas asociadas (<code>&lt;label&gt;</code>) y foco visible.
+          </p>
+        </div>
+
+        <form action="#" method="post" class="tarjeta">
+          <div>
+            <label for="nombre"><strong>Nombre</strong></label><br>
+            <input id="nombre" name="nombre" type="text" required placeholder="Tu nombre" style="width: 100%; max-width: 480px; padding: 0.65rem; margin-top: 0.35rem; border: 1px solid #dfd3c0; border-radius: 6px;">
+          </div>
+
+          <div>
+            <label for="correo"><strong>Correo electrónico</strong></label><br>
+            <input id="correo" name="correo" type="email" required placeholder="tu@correo.com" style="width: 100%; max-width: 480px; padding: 0.65rem; margin-top: 0.35rem; border: 1px solid #dfd3c0; border-radius: 6px;">
+          </div>
+
+          <div>
+            <label for="interes"><strong>¿Qué te interesa?</strong></label><br>
+            <select id="interes" name="interes" style="width: 100%; max-width: 480px; padding: 0.65rem; margin-top: 0.35rem; border: 1px solid #dfd3c0; border-radius: 6px; background: #fff;">
+              <option value="pareja">Clases en pareja (Lindy Hop, Balboa, Blues)</option>
+              <option value="solo">Clases de baile solo (Solo Jazz, Charleston, Blues)</option>
+              <option value="principiantes">Empezar desde cero</option>
+              <option value="eventos">Talleres, particulares o eventos</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="mensaje"><strong>Mensaje</strong></label><br>
+            <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Cuéntanos qué duda tienes o qué horario buscas..." style="width: 100%; max-width: 480px; padding: 0.65rem; margin-top: 0.35rem; border: 1px solid #dfd3c0; border-radius: 6px; font-family: inherit;"></textarea>
+          </div>
+
+          <div>
+            <button type="submit" class="boton">Enviar consulta</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__grid">
+        <div>
+          <h2 class="pie__titulo">Big Mama Swing</h2>
+          <p class="tarjeta__texto">
+            Escuela de swing y blues en Madrid. Rediseño académico para la Actividad 3 · Tema 04.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="pie__titulo">Secciones</h2>
+          <ul class="pie__lista">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="clases.html">Clases y estilos</a></li>
+            <li><a href="horarios.html">Horarios y precios</a></li>
+            <li><a href="contacto.html">Contacto y ubicación</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="pie__titulo">Documentación</h2>
+          <ul class="pie__lista">
+            <li><a href="analisis.html">Documento de análisis</a></li>
+            <li>Zona: Embajadores, Madrid</li>
+            <li>Teléfono: +34 917 648 018</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pie__base">
+        <span>© Big Mama Swing · Proyecto de rediseño web</span>
+        <span>HTML5 + CSS3 externo</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

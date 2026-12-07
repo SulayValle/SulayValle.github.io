@@ -1,0 +1,347 @@
+/* ==========================================================================
+   BIG MAMA SWING - HOJA DE ESTILOS PRINCIPAL (css/estilos.css)
+   Enfoque: jerarquia clara, estetica calida jazz/swing y diseno responsive.
+   ========================================================================== */
+
+:root {
+  /* Paleta cromatica: tonos madera/pista, crema calido y acento burdeos/ambar */
+  --color-fondo: #faf6ef;
+  --color-superficie: #ffffff;
+  --color-superficie-alt: #f1e8d8;
+  --color-texto: #1e1b18;
+  --color-texto-suave: #595047;
+  --color-primario: #7a2328;       /* Granate / burdeos calido */
+  --color-primario-oscuro: #5a171b;
+  --color-acento: #b86b19;         /* Ambar / laton de instrumento */
+  --color-borde: #dfd3c0;
+
+  /* Tipografia y medidas */
+  --fuente-titulos: Georgia, "Times New Roman", serif;
+  --fuente-cuerpo: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --ancho-maximo: 1120px;
+  --radio-borde: 10px;
+  --transicion: 0.2s ease;
+}
+
+/* Reset basico para evitar sorpresas entre navegadores */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-cuerpo);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--color-primario);
+  text-decoration: none;
+  transition: color var(--transicion), background-color var(--transicion), border-color var(--transicion);
+}
+
+a:hover {
+  color: var(--color-primario-oscuro);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* Contenedor centrado reutilizable */
+.contenedor {
+  width: min(100% - 2rem, var(--ancho-maximo));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   CABECERA Y NAVEGACION PRINCIPAL
+   ========================================================================== */
+.cabecera {
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.cabecera__interior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+
+.marca {
+  font-family: var(--fuente-titulos);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-texto);
+  letter-spacing: 0.02em;
+}
+
+.marca span {
+  color: var(--color-primario);
+}
+
+.nav-principal__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+}
+
+.nav-principal__enlace {
+  font-weight: 600;
+  color: var(--color-texto);
+  padding-block: 0.35rem;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-principal__enlace:hover,
+.nav-principal__enlace[aria-current="page"] {
+  color: var(--color-primario);
+  border-bottom-color: var(--color-primario);
+}
+
+/* ==========================================================================
+   BOTONES Y COMPONENTES REUTILIZABLES
+   ========================================================================== */
+.boton {
+  display: inline-block;
+  padding: 0.75rem 1.35rem;
+  border-radius: 8px;
+  font-weight: 600;
+  background-color: var(--color-primario);
+  color: #ffffff;
+  border: 2px solid var(--color-primario);
+  cursor: pointer;
+}
+
+.boton:hover {
+  background-color: var(--color-primario-oscuro);
+  border-color: var(--color-primario-oscuro);
+  color: #ffffff;
+}
+
+.boton--secundario {
+  background-color: transparent;
+  color: var(--color-primario);
+}
+
+.boton--secundario:hover {
+  background-color: var(--color-superficie-alt);
+  color: var(--color-primario-oscuro);
+}
+
+.seccion {
+  padding-block: 3.5rem;
+}
+
+.seccion--alt {
+  background-color: var(--color-superficie-alt);
+  border-block: 1px solid var(--color-borde);
+}
+
+.seccion__cabecera {
+  max-width: 68ch;
+  margin-bottom: 2rem;
+}
+
+.seccion__eyebrow {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-acento);
+  margin: 0 0 0.4rem;
+}
+
+.seccion__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+.seccion__texto {
+  margin: 0;
+  color: var(--color-texto-suave);
+}
+
+/* ==========================================================================
+   PORTADA (HERO) Y TARJETAS
+   ========================================================================== */
+.hero {
+  padding-block: 3.5rem;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+
+.hero__lead {
+  font-size: 1.08rem;
+  color: var(--color-texto-suave);
+  margin: 0 0 1.5rem;
+  max-width: 56ch;
+}
+
+.hero__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.hero__media {
+  border-radius: var(--radio-borde);
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-superficie);
+}
+
+.hero__pie {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: var(--color-texto-suave);
+}
+
+.grid-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.tarjeta {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.tarjeta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(30, 27, 24, 0.08);
+}
+
+.tarjeta__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+
+.tarjeta__texto {
+  margin: 0;
+  color: var(--color-texto-suave);
+}
+
+.tarjeta__enlace {
+  font-weight: 600;
+  align-self: flex-start;
+}
+
+/* ==========================================================================
+   PIE DE PAGINA
+   ========================================================================== */
+.pie {
+  background-color: var(--color-superficie);
+  border-top: 1px solid var(--color-borde);
+  padding-block: 2.5rem 1.5rem;
+}
+
+.pie__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.pie__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 1rem;
+  margin: 0 0 0.75rem;
+}
+
+.pie__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pie__lista li {
+  margin-bottom: 0.4rem;
+  color: var(--color-texto-suave);
+  font-size: 0.95rem;
+}
+
+.pie__base {
+  border-top: 1px solid var(--color-borde);
+  padding-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+  color: var(--color-texto-suave);
+}
+
+/* ==========================================================================
+   ADAPTACION MOVIL (RESPONSIVE)
+   ========================================================================== */
+@media (max-width: 820px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .cabecera__interior {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .seccion,
+  .hero {
+    padding-block: 2.4rem;
+  }
+}

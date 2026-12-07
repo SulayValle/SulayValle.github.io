@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Etiqueta viewport obligatoria: permite adaptar el diseño al ancho real de cada pantalla -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Coyantina | Pastelería Española Artesanal en Leganés</title>
+  <meta name="description" content="Pastelería española en Leganés: milhojas, tartas, donuts, pastas y dulces de elaboración propia con todo el sabor tradicional.">
+  <!-- Hoja de estilos externa con enfoque mobile first -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- Enlace rápido de accesibilidad para saltar directo al contenido -->
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+  <!-- Cabecera con marca y enlaces principales -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>La Coyantina</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="index.html" aria-current="page">Inicio</a></li>
+          <li><a class="nav-link" href="productos.html">Dulces y Tartas</a></li>
+          <li><a class="nav-link" href="analisis.html">Análisis</a></li>
+          <li><a class="nav-link nav-cta" href="#visitanos">Visítanos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- Sección principal con presentación y escaparate fotográfico -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Obrador de barrio · Leganés (Madrid)</p>
+          <h1 id="hero-title">El dulce sabor de la pastelería española de siempre</h1>
+          <p class="hero-lead">
+            Milhojas crujientes, tartas de celebración, donuts recién glaseados y bandejas de pastas
+            recién hechas en C/ La Sagra nº 4. Calidad de obrador y sabor de toda la vida.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="productos.html">Ver escaparate dulce</a>
+            <a class="btn btn-secondary" href="#visitanos">Horarios y ubicación</a>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <!-- Ajusta la extensión (.jpg o .jpeg) si tu archivo pasteles la requiere -->
+          <picture>
+            <source media="(min-width: 1024px)" srcset="img/dulces.jpg">
+            <source media="(min-width: 600px)" srcset="img/milojas.jpg">
+            <img src="img/donuts.jpg" alt="Surtido de dulces y especialidades de pastelería artesanal">
+          </picture>
+          <figcaption>Elaboración diaria en La Coyantina · Leganés.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Galería con varias imágenes en tarjetas adaptables -->
+    <section class="section" aria-labelledby="escaparate-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="escaparate-title">Nuestros dulces más tentadores</h2>
+          <p>Varias especialidades con fotografía adaptable: 1 columna en móvil, 2 en tableta y 4 en ordenador.</p>
+        </div>
+
+        <div class="cards-grid cards-grid-4">
+          <article class="card card-dulce">
+            <img src="img/milojas.jpg" alt="Milhojas de hojaldre crujiente relleno de crema">
+            <div class="card-body">
+              <h3>Milhojas clásicas</h3>
+              <p>Capas de hojaldre doradas y crujientes con crema suave al estilo pastelero.</p>
+            </div>
+          </article>
+
+          <article class="card card-dulce">
+            <img src="img/tartas.jpg" alt="Tarta decorada artesanal para celebraciones">
+            <div class="card-body">
+              <h3>Tartas de obrador</h3>
+              <p>Tartas para cumpleaños, reuniones familiares y celebraciones especiales por encargo.</p>
+            </div>
+          </article>
+
+          <article class="card card-dulce">
+            <img src="img/donuts.jpg" alt="Donuts glaseados y con coberturas dulces">
+            <div class="card-body">
+              <h3>Donuts y bollos</h3>
+              <p>Piezas tiernas y esponjosas con glaseados y acabados irresistibles para merendar.</p>
+            </div>
+          </article>
+
+          <article class="card card-dulce">
+            <img src="img/dulces.jpg" alt="Bandeja variada de pastelitos y pastas españolas">
+            <div class="card-body">
+              <h3>Bandejas variadas</h3>
+              <p>Selección surtida de pastelitos y pastas ideales para compartir en cualquier mesa.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Horarios y contacto de la web original organizados -->
+    <section class="section section-muted" id="visitanos" aria-labelledby="visitanos-title">
+      <div class="container info-grid">
+        <article class="info-card">
+          <h2 id="visitanos-title">Horarios de apertura</h2>
+          <ul class="info-list">
+            <li><strong>Mañanas (lunes a domingo):</strong> de 8:30 h a 14:30 h.</li>
+            <li><strong>Tardes (lunes a sábado):</strong> de 17:30 h a 20:30 h.</li>
+            <li><strong>Domingos por la tarde:</strong> cerrado.</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <h2>Visítanos en Leganés</h2>
+          <ul class="info-list">
+            <li><strong>Dirección:</strong> C/ La Sagra, nº 4 · 28915 Leganés, Madrid.</li>
+            <li><strong>Teléfono:</strong> <a href="tel:+34916884832">91 688 48 32</a></li>
+            <li><strong>Social:</strong> @LaCoyantina</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="brand-footer">La Coyantina</p>
+        <p class="footer-copy">C/ La Sagra, nº 4 · 28915 Leganés · Tel. 91 688 48 32</p>
+        <p class="footer-credit">Diseño y maquetación web adaptable por Sulay Valle · Proyecto Tema 05</p>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html">Dulces y Tartas</a></li>
+        <li><a href="analisis.html">Análisis</a></li>
+        <li><a href="#top">Arriba</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
